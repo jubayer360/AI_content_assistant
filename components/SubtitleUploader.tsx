@@ -67,8 +67,8 @@ export const SubtitleUploader: React.FC<SubtitleUploaderProps> = ({ onFileSelect
         relative group flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed
         p-10 transition-all duration-300
         ${isDragging
-                    ? 'border-cyber-pink bg-cyber-pink/10'
-                    : 'border-gray-700 bg-cyber-card hover:border-gray-500 hover:bg-white/5'}
+                    ? 'border-accent bg-blue-50'
+                    : 'border-slate-300 bg-white hover:border-accent/60 hover:bg-blue-50/40 hover:shadow-soft'}
         ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
       `}
         >
@@ -83,29 +83,29 @@ export const SubtitleUploader: React.FC<SubtitleUploaderProps> = ({ onFileSelect
 
             {selectedFileName ? (
                 <div className="flex items-center gap-4 animate-in zoom-in duration-300">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-cyber-pink to-cyber-violet shadow-lg">
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-accent to-sky-500 shadow-accent">
                         <FileText size={32} className="text-white" />
                     </div>
                     <div className="text-left">
-                        <p className="text-sm font-medium text-gray-400">Selected File</p>
-                        <p className="text-lg font-semibold text-white truncate max-w-[200px] sm:max-w-[300px]">{selectedFileName}</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Selected File</p>
+                        <p className="font-heading text-lg font-semibold text-slate-900 truncate max-w-[200px] sm:max-w-[300px]">{selectedFileName}</p>
                     </div>
                     <button
                         onClick={clearFile}
-                        className="ml-4 rounded-full p-2 hover:bg-white/10 text-gray-400 hover:text-white transition-colors"
+                        className="ml-4 rounded-full p-2 hover:bg-slate-100 text-slate-400 hover:text-slate-900 transition-colors"
                     >
                         <X size={20} />
                     </button>
                 </div>
             ) : (
                 <>
-                    <div className={`mb-4 rounded-full bg-white/5 p-4 transition-transform duration-300 ${isDragging ? 'scale-110' : 'group-hover:scale-110'}`}>
-                        <UploadCloud size={40} className={`text-gray-400 ${isDragging ? 'text-cyber-pink' : 'group-hover:text-cyber-violet'}`} />
+                    <div className={`mb-4 rounded-full bg-blue-50 p-4 transition-transform duration-300 ${isDragging ? 'scale-110' : 'group-hover:scale-110'}`}>
+                        <UploadCloud size={40} className={`${isDragging ? 'text-accent' : 'text-accent/70 group-hover:text-accent'}`} />
                     </div>
-                    <p className="mb-2 text-lg font-semibold text-gray-300">
+                    <p className="mb-2 font-heading text-lg font-semibold text-slate-800">
                         Click or drag subtitle file here
                     </p>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-slate-500">
                         Formats: .sbv, .srt, .txt
                     </p>
                 </>

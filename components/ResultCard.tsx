@@ -30,14 +30,14 @@ export const ResultCard: React.FC<ResultCardProps> = ({ title, content, isLoadin
 
   return (
     <>
-      <div className="mt-4 w-full rounded-xl border border-white/10 bg-cyber-card shadow-xl backdrop-blur-sm transition-all animate-in fade-in slide-in-from-bottom-4 duration-500 flex flex-col">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-          <h3 className="text-sm font-semibold text-gray-200">{title} Result</h3>
+      <div className="mt-4 w-full rounded-xl border border-slate-200 bg-slate-50 transition-all animate-in fade-in slide-in-from-bottom-4 duration-500 flex flex-col">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+          <h3 className="font-heading text-sm font-semibold text-slate-900">{title} Result</h3>
           <div className="flex gap-2">
             <button
               onClick={() => setShowModal(true)}
               disabled={!content || isLoading}
-              className="flex items-center gap-1 text-xs text-cyber-pink hover:text-white transition-colors disabled:opacity-0"
+              className="flex items-center gap-1 text-xs font-medium text-accent hover:text-sky-500 transition-colors disabled:opacity-0"
             >
               <Maximize2 size={14} />
               View Full
@@ -45,7 +45,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({ title, content, isLoadin
             <button
               onClick={handleCopy}
               disabled={!content || isLoading}
-              className="flex items-center gap-1 text-xs text-gray-400 hover:text-white transition-colors disabled:opacity-0"
+              className="flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors disabled:opacity-0"
               title="Copy to clipboard"
             >
               {copied ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
@@ -54,15 +54,15 @@ export const ResultCard: React.FC<ResultCardProps> = ({ title, content, isLoadin
           </div>
         </div>
 
-        <div className="p-4 h-64 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent">
+        <div className="p-4 h-64 overflow-y-auto ">
           {isLoading ? (
             <div className="flex flex-col gap-2 animate-pulse">
-              <div className="h-4 w-3/4 rounded bg-white/10"></div>
-              <div className="h-4 w-full rounded bg-white/10"></div>
-              <div className="h-4 w-5/6 rounded bg-white/10"></div>
+              <div className="h-4 w-3/4 rounded bg-slate-200"></div>
+              <div className="h-4 w-full rounded bg-slate-200"></div>
+              <div className="h-4 w-5/6 rounded bg-slate-200"></div>
             </div>
           ) : (
-            <div className="prose prose-invert prose-sm max-w-none text-white break-words">
+            <div className="prose prose-slate prose-sm max-w-none text-slate-700 prose-headings:font-heading prose-a:text-accent break-words">
               <ReactMarkdown>
                 {content}
               </ReactMarkdown>

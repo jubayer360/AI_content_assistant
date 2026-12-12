@@ -187,25 +187,71 @@ export const App: React.FC = () => {
     }
   }
 
+  const renderModuleCard = ({ id, title, resultTitle, icon, description, buttonText, onGenerate, featured }: {
+    id: string;
+    resultTitle?: string;
+    title: string;
+    icon: React.ReactNode;
+    description: string;
+    buttonText: string;
+    onGenerate: () => void;
+    featured?: boolean;
+  }) => (
+    <div
+      key={id}
+      className={`group flex flex-col rounded-2xl border bg-white p-6 shadow-soft transition-all duration-300 ease-out-expo hover:-translate-y-1 hover:shadow-lift ${featured ? 'border-accent/40 ring-1 ring-accent/20' : 'border-slate-200 hover:border-accent/30'}`}
+    >
+      <div className="mb-4 flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
+          {icon}
+        </div>
+        <h3 className="font-heading text-lg font-semibold tracking-tight text-slate-900">{title}</h3>
+      </div>
+
+      <p className="mb-4 flex-grow text-sm leading-relaxed text-slate-600">
+        {description}
+      </p>
+
+      <div className="mb-4">
+        <textarea
+          placeholder="Optional: Add extra constraints..."
+          className="h-20 w-full resize-none rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700 placeholder-slate-400 transition-colors focus:border-accent focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/15"
+          value={customInstructions[id] || ''}
+          onChange={(e) => setCustomInstructions(prev => ({ ...prev, [id]: e.target.value }))}
+        />
+      </div>
+
+      <GradientButton
+        onClick={onGenerate}
+        isLoading={loadingStates[id]}
+        disabled={loadingStates[id]}
+        className="w-full py-3"
+      >
+        {buttonText}
+      </GradientButton>
+
+      <ResultCard
+        title={resultTitle || title}
+        content={results[id]}
+        isLoading={loadingStates[id] || false}
+      />
+    </div>
+  );
+
   return (
-    <div className="min-h-screen bg-cyber-bg font-sans text-gray-200 selection:bg-cyber-pink selection:text-white pb-20">
-      {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-white/5 bg-cyber-bg/80 backdrop-blur-md">
-        <div className="container mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div className="min-h-screen bg-slate-50 pb-24 font-sans text-slate-900">
+      {/* Nav */}
+      <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/85 shadow-soft backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-4 md:h-[72px] md:flex-row md:py-0">
           <div className="text-center md:text-left">
-            <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
-              <span className="bg-gradient-to-r from-cyber-pink to-cyber-violet bg-clip-text text-transparent">
-                PH Content Assistant
-              </span>
+            <h1 className="font-heading text-xl font-semibold tracking-tight text-slate-900">
+              PH Content <span className="text-accent">Assistant</span>
             </h1>
-            <p className="mt-1 text-sm text-gray-500">
-              Developed by Jubayer Ahmad & Antigravity
-            </p>
           </div>
 
           {/* API Key Input */}
-          <div className="relative group w-full max-w-xs transition-all duration-300 focus-within:w-full max-w-md">
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-gray-400">
+          <div className="relative w-full max-w-xs transition-all duration-300 focus-within:max-w-md">
+            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
               <Key size={16} />
             </div>
             <input
@@ -213,27 +259,41 @@ export const App: React.FC = () => {
               placeholder="Enter Gemini API Key (Required)"
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
-              className="block w-full rounded-lg border border-white/10 bg-black/20 py-2.5 pl-10 pr-3 text-sm text-white placeholder-gray-500 focus:border-cyber-pink focus:outline-none focus:ring-1 focus:ring-cyber-pink transition-all"
+              className="block w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder-slate-400 transition-all focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15"
             />
           </div>
         </div>
       </header>
 
-      <main className="container mx-auto mt-10 max-w-5xl px-4">
+      {/* Hero */}
+      <div className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -right-24 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.15)_0%,transparent_70%)] blur-3xl animate-ambient"></div>
+        <div className="relative mx-auto max-w-6xl px-6 pb-6 pt-14 md:pt-20">
+          <p className="mb-5 text-xs font-medium uppercase tracking-[0.15em] text-accent animate-fade-up">AI Content Assistant</p>
+          <h2 className="mb-5 max-w-3xl font-heading text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl animate-fade-up [animation-delay:120ms]">
+            Turn one video into <span className="text-gradient">ready-to-post content</span>
+          </h2>
+          <p className="max-w-xl text-base font-light leading-relaxed text-slate-600 animate-fade-up [animation-delay:240ms]">
+            Upload a subtitle file or an audio clip, then generate titles, thumbnail text, descriptions, tags and captions.
+          </p>
+          <p className="mt-4 text-sm text-slate-500 animate-fade-up [animation-delay:300ms]">
+            Developed by Jubayer Ahmad &amp; Antigravity
+          </p>
+        </div>
+      </div>
+
+      <main className="mx-auto mt-10 max-w-6xl px-6">
         {/* Section 1: Input & Processing */}
-        <section className="mb-16 animate-in slide-in-from-bottom-5 duration-700">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyber-card border border-white/10 shadow-inner">
-              <span className="font-bold text-cyber-pink">1</span>
-            </div>
-            <h2 className="text-2xl font-semibold text-white">Input Source</h2>
-          </div>
+        <section className="mb-20 animate-fade-up [animation-delay:300ms]">
+          <div className="section-label mb-3">Step 01</div>
+          <h2 className="mb-2 font-heading text-3xl font-bold tracking-tight md:text-4xl">Input <span className="text-gradient">Source</span></h2>
+          <div className="mb-10 mt-4 h-0.5 w-12 rounded-full bg-gradient-to-r from-accent to-sky-500"></div>
 
           <div className="grid gap-8 lg:grid-cols-2">
             {/* Input Column */}
             <div className="flex flex-col gap-6">
               {/* Subtitle Uploader */}
-              <div className={`transition-opacity duration-300 ${audioFile ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}>
+              <div className={`transition-opacity duration-300 ${audioFile ? 'pointer-events-none opacity-50' : 'opacity-100'}`}>
                 <SubtitleUploader
                   onFileSelected={handleSubtitleSelected}
                   onClear={handleSubtitleClear}
@@ -242,12 +302,12 @@ export const App: React.FC = () => {
               </div>
 
               <div className="relative flex items-center justify-center">
-                <span className="bg-cyber-bg px-2 text-gray-500 text-sm">OR</span>
-                <div className="absolute inset-x-0 top-1/2 h-px -z-10 bg-gray-800"></div>
+                <div className="absolute inset-x-0 top-1/2 h-px bg-slate-200"></div>
+                <span className="relative bg-slate-50 px-3 text-xs font-medium uppercase tracking-[0.15em] text-slate-400">or</span>
               </div>
 
               {/* Audio Uploader */}
-              <div className={`transition-opacity duration-300 ${subtitleFile ? 'opacity-50 pointer-events-none' : 'opacity-100'}`}>
+              <div className={`transition-opacity duration-300 ${subtitleFile ? 'pointer-events-none opacity-50' : 'opacity-100'}`}>
                 <AudioUploader
                   onFileSelected={handleAudioSelected}
                   onClear={handleAudioClear}
@@ -260,7 +320,7 @@ export const App: React.FC = () => {
                   onClick={handleTranscribe}
                   disabled={!audioFile || isTranscribing || transcription.length > 0}
                   isLoading={isTranscribing}
-                  className="w-full shadow-cyber-violet/20"
+                  className="w-full"
                 >
                   {transcription ? 'Transcription Complete' : 'Process Audio & Transcribe'}
                 </GradientButton>
@@ -268,10 +328,10 @@ export const App: React.FC = () => {
             </div>
 
             {/* Output Column (Transcription / SBV Content) */}
-            <div className="relative flex flex-col rounded-2xl border border-white/10 bg-cyber-card p-1 shadow-2xl">
-              <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3 bg-white/5 rounded-t-xl">
-                <FileText size={16} className="text-gray-400" />
-                <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
+            <div className="relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft">
+              <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3">
+                <FileText size={16} className="text-accent" />
+                <span className="text-[0.72rem] font-semibold uppercase tracking-[0.15em] text-slate-500">
                   {subtitleFile ? 'Subtitle Content (Editable)' : 'System Output (Editable)'}
                 </span>
               </div>
@@ -279,11 +339,12 @@ export const App: React.FC = () => {
                 placeholder={subtitleFile ? "Subtitle content awaiting..." : "Transcription matrix awaiting input..."}
                 value={subtitleFile ? subtitleContent : transcription}
                 onChange={(e) => subtitleFile ? setSubtitleContent(e.target.value) : setTranscription(e.target.value)}
-                className="h-[500px] w-full resize-none bg-transparent p-4 text-sm leading-relaxed text-gray-300 placeholder-gray-700 focus:outline-none scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-transparent font-mono"
+                className="h-[500px] w-full resize-none bg-transparent p-5 font-mono text-sm leading-relaxed text-slate-700 placeholder-slate-400 focus:outline-none"
               />
               {isContentReady && (
-                <div className="absolute bottom-4 right-4 text-xs text-cyber-violet animate-pulse">
-                  ● ACTIVE
+                <div className="absolute bottom-4 right-4 flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-accent">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent"></span>
+                  Active
                 </div>
               )}
             </div>
@@ -292,99 +353,39 @@ export const App: React.FC = () => {
 
         {/* Section 2: The Brain */}
         {isContentReady && (
-          <section className="animate-in slide-in-from-bottom-10 duration-1000">
-            <div className="flex items-center gap-3 mb-8">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyber-card border border-white/10 shadow-inner">
-                <span className="font-bold text-cyber-violet">2</span>
-              </div>
-              <h2 className="text-2xl font-semibold text-white flex items-center gap-3">
-                Content Generation Modules <Sparkles className="text-yellow-400" size={20} />
-              </h2>
-            </div>
+          <section className="animate-fade-up">
+            <div className="section-label mb-3">Step 02</div>
+            <h2 className="mb-2 flex items-center gap-3 font-heading text-3xl font-bold tracking-tight md:text-4xl">
+              <span>Content Generation <span className="text-gradient">Modules</span></span>
+              <Sparkles className="text-accent" size={22} />
+            </h2>
+            <div className="mb-10 mt-4 h-0.5 w-12 rounded-full bg-gradient-to-r from-accent to-sky-500"></div>
 
             <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {MODULES.map((module) => (
-                <div
-                  key={module.id}
-                  className="group flex flex-col rounded-2xl border border-white/5 bg-cyber-card p-6 transition-all hover:border-white/10 hover:bg-white/[0.02]"
-                >
-                  <div className="mb-4 flex items-center gap-3">
-                    <div className="rounded-lg bg-gradient-to-br from-cyber-pink/20 to-cyber-violet/20 p-2 text-cyber-pink group-hover:text-white transition-colors">
-                      {module.icon}
-                    </div>
-                    <h3 className="font-semibold text-lg">{module.title}</h3>
-                  </div>
-
-                  <p className="mb-4 text-sm text-gray-400 flex-grow">
-                    {module.description}
-                  </p>
-
-                  <div className="mb-4">
-                    <textarea
-                      placeholder="Optional: Add extra constraints..."
-                      className="w-full rounded-lg border border-white/10 bg-black/20 p-2 text-xs text-gray-300 placeholder-gray-600 focus:border-cyber-pink focus:outline-none transition-colors h-20 resize-none scrollbar-thin scrollbar-thumb-gray-700"
-                      value={customInstructions[module.id] || ''}
-                      onChange={(e) => setCustomInstructions(prev => ({ ...prev, [module.id]: e.target.value }))}
-                    />
-                  </div>
-
-                  <GradientButton
-                    onClick={() => handleGenerateModule(module)}
-                    isLoading={loadingStates[module.id]}
-                    disabled={loadingStates[module.id]}
-                    className="w-full text-sm py-2.5"
-                  >
-                    {module.buttonText}
-                  </GradientButton>
-
-                  <ResultCard
-                    title={module.title}
-                    content={results[module.id]}
-                    isLoading={loadingStates[module.id] || false}
-                  />
-                </div>
+                renderModuleCard({
+                  id: module.id,
+                  title: module.title,
+                  icon: module.icon,
+                  description: module.description,
+                  buttonText: module.buttonText,
+                  onGenerate: () => handleGenerateModule(module),
+                })
               ))}
 
               {/* Conditional Important Timestamps Module */}
               {subtitleFile && (
-                <div className="group flex flex-col rounded-2xl border border-white/5 bg-cyber-card p-6 transition-all hover:border-white/10 hover:bg-white/[0.02] border-l-4 border-l-cyber-pink">
-                  <div className="mb-4 flex items-center gap-3">
-                    <div className="rounded-lg bg-gradient-to-br from-cyber-pink/20 to-cyber-violet/20 p-2 text-cyber-pink group-hover:text-white transition-colors">
-                      <Clock size={20} />
-                    </div>
-                    <h3 className="font-semibold text-lg">Important Timestamps</h3>
-                  </div>
-
-                  <p className="mb-4 text-sm text-gray-400 flex-grow">
-                    Generate optimized timestamps from subtitle file.
-                  </p>
-
-                  <div className="mb-4">
-                    <textarea
-                      placeholder="Optional: Add extra constraints..."
-                      className="w-full rounded-lg border border-white/10 bg-black/20 p-2 text-xs text-gray-300 placeholder-gray-600 focus:border-cyber-pink focus:outline-none transition-colors h-20 resize-none scrollbar-thin scrollbar-thumb-gray-700"
-                      value={customInstructions['timestamps'] || ''}
-                      onChange={(e) => setCustomInstructions(prev => ({ ...prev, ['timestamps']: e.target.value }))}
-                    />
-                  </div>
-
-                  <GradientButton
-                    onClick={handleGenerateTimestamps}
-                    isLoading={loadingStates['timestamps']}
-                    disabled={loadingStates['timestamps']}
-                    className="w-full text-sm py-2.5"
-                  >
-                    Generate Timestamps
-                  </GradientButton>
-
-                  <ResultCard
-                    title="Timestamps"
-                    content={results['timestamps']}
-                    isLoading={loadingStates['timestamps'] || false}
-                  />
-                </div>
+                renderModuleCard({
+                  id: 'timestamps',
+                  title: 'Important Timestamps',
+                  resultTitle: 'Timestamps',
+                  icon: <Clock size={20} />,
+                  description: 'Generate optimized timestamps from subtitle file.',
+                  buttonText: 'Generate Timestamps',
+                  onGenerate: handleGenerateTimestamps,
+                  featured: true,
+                })
               )}
-
             </div>
           </section>
         )}

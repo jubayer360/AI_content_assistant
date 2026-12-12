@@ -15,9 +15,10 @@ export const GradientButton: React.FC<GradientButtonProps> = ({
   return (
     <button
       className={`
-        relative overflow-hidden rounded-lg px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300
-        bg-gradient-to-r from-cyber-pink to-cyber-violet hover:brightness-110 active:scale-95
-        disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100
+        relative overflow-hidden rounded-lg px-8 py-3.5 text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-white
+        bg-gradient-to-br from-accent to-sky-500 shadow-accent transition-all duration-300 ease-spring
+        hover:-translate-y-0.5 hover:shadow-accent-lg active:translate-y-0
+        disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-accent
         ${className}
       `}
       disabled={isLoading || disabled}
