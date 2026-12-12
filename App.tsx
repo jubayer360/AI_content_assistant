@@ -268,21 +268,21 @@ export const App: React.FC = () => {
       {/* Hero */}
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute -right-24 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.15)_0%,transparent_70%)] blur-3xl animate-ambient"></div>
-        <div className="relative mx-auto max-w-6xl px-6 pb-6 pt-14 md:pt-20">
-          <p className="mb-5 text-xs font-medium uppercase tracking-[0.15em] text-accent animate-fade-up">AI Content Assistant</p>
-          <h2 className="mb-5 max-w-3xl font-heading text-4xl font-bold leading-[1.05] tracking-[-0.03em] md:text-6xl animate-fade-up [animation-delay:120ms]">
+        <div className="relative mx-auto max-w-6xl px-6 pb-2 pt-8 md:pt-10">
+          <p className="mb-3 text-xs font-medium uppercase tracking-[0.15em] text-accent animate-fade-up">AI Content Assistant</p>
+          <h2 className="mb-3 max-w-3xl font-heading text-2xl font-bold leading-tight tracking-[-0.02em] md:text-4xl animate-fade-up [animation-delay:120ms]">
             Turn one video into <span className="text-gradient">ready-to-post content</span>
           </h2>
-          <p className="max-w-xl text-base font-light leading-relaxed text-slate-600 animate-fade-up [animation-delay:240ms]">
+          <p className="max-w-xl text-sm font-light leading-relaxed text-slate-600 md:text-base animate-fade-up [animation-delay:240ms]">
             Upload a subtitle file or an audio clip, then generate titles, thumbnail text, descriptions, tags and captions.
           </p>
-          <p className="mt-4 text-sm text-slate-500 animate-fade-up [animation-delay:300ms]">
-            Developed by Jubayer Ahmad &amp; Antigravity
+          <p className="mt-2 text-xs text-slate-500 animate-fade-up [animation-delay:300ms]">
+            Developed by Jubayer Ahmad for Programming Hero.
           </p>
         </div>
       </div>
 
-      <main className="mx-auto mt-10 max-w-6xl px-6">
+      <main className="mx-auto mt-8 max-w-6xl px-6">
         {/* Section 1: Input & Processing */}
         <section className="mb-20 animate-fade-up [animation-delay:300ms]">
           <div className="section-label mb-3">Step 01</div>
