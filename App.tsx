@@ -266,8 +266,8 @@ export const App: React.FC = () => {
       </header>
 
       {/* Hero */}
-      <div className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -right-24 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.15)_0%,transparent_70%)] blur-3xl animate-ambient"></div>
+      <div className="relative">
+        <div className="pointer-events-none absolute right-0 -top-40 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.15)_0%,transparent_70%)] blur-3xl animate-ambient"></div>
         <div className="relative mx-auto max-w-6xl px-6 pb-2 pt-8 md:pt-10">
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.15em] text-accent animate-fade-up">AI Content Assistant</p>
           <h2 className="mb-3 max-w-3xl font-heading text-2xl font-bold leading-tight tracking-[-0.02em] md:text-4xl animate-fade-up [animation-delay:120ms]">
